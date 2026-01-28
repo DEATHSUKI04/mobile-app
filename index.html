@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Atomic Wallet">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Atomic Wallet</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" href="https://atomicwallet.io/images/logo.svg">
+</head>
+<body>
+    <div class="app">
+        <!-- Pages Container -->
+        <main class="pages-container">
+            <!-- Wallet Page -->
+            <div class="page active" id="page-wallet">
+                <div class="page-header">
+                    <h1 class="page-header-title">Wallet</h1>
+                    <button class="header-btn" id="settingsHeaderBtn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                    </button>
+                </div>
+
+                <!-- Portfolio Card -->
+                <div class="portfolio-card" id="portfolioCard">
+                    <div class="portfolio-label">Portfolio Balance</div>
+                    <div class="portfolio-amount">
+                        <span class="currency-sign">€</span>
+                        <span class="amount-value" id="totalBalanceEur">0.00</span>
+                    </div>
+                    <div class="portfolio-change positive" id="balanceChange">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 14l5-5 5 5z"/></svg>
+                        <span>+0.00%</span>
+                        <span class="change-period">24h</span>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="quick-action-btn primary" data-page="buy">
+                        <div class="quick-action-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        </div>
+                        <span>Buy</span>
+                    </button>
+                    <button class="quick-action-btn" id="sendBtn">
+                        <div class="quick-action-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                        </div>
+                        <span>Send</span>
+                    </button>
+                    <button class="quick-action-btn" id="receiveBtn">
+                        <div class="quick-action-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 5.41L18.59 4 7 15.59V9H5v10h10v-2H8.41z"/></svg>
+                        </div>
+                        <span>Receive</span>
+                    </button>
+                    <button class="quick-action-btn" data-page="exchange">
+                        <div class="quick-action-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>
+                        </div>
+                        <span>Swap</span>
+                    </button>
+                </div>
+
+                <!-- Assets -->
+                <div class="assets-section">
+                    <div class="section-header">
+                        <h2>Assets</h2>
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                            <input type="text" id="assetSearch" placeholder="Search...">
+                        </div>
+                    </div>
+                    <div class="assets-list" id="assetsList"></div>
+                </div>
+            </div>
+
+            <!-- Asset Detail Page -->
+            <div class="page" id="page-asset-detail">
+                <div class="page-header">
+                    <button class="back-btn" id="backToWallet">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                    </button>
+                    <h1 class="page-header-title" id="detailHeaderTitle">Bitcoin</h1>
+                    <div class="header-spacer"></div>
+                </div>
+
+                <div class="asset-detail-hero">
+                    <div class="detail-icon-container" id="detailAssetIcon"></div>
+                    <div class="detail-price-info">
+                        <span class="detail-price" id="detailPrice">€0.00</span>
+                        <span class="detail-change positive" id="detailChange">+0.00%</span>
+                    </div>
+                    <span class="detail-symbol" id="detailAssetSymbol">BTC</span>
+                </div>
+
+                <div class="detail-balance-card">
+                    <div class="detail-balance-row">
+                        <span class="detail-balance-label">Your Balance</span>
+                        <div class="detail-balance-values">
+                            <span class="detail-balance-crypto" id="detailBalanceCrypto">0.00000000</span>
+                            <span class="detail-balance-fiat" id="detailBalanceFiat">€0.00</span>
+                        </div>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="detail-action-btn" id="detailSendBtn">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                            <span>Send</span>
+                        </button>
+                        <button class="detail-action-btn" id="detailReceiveBtn">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 5.41L18.59 4 7 15.59V9H5v10h10v-2H8.41z"/></svg>
+                            <span>Receive</span>
+                        </button>
+                        <button class="detail-action-btn primary" id="detailBuyBtn">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            <span>Buy</span>
+                        </button>
+                        <button class="detail-action-btn" id="detailExchangeBtn">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>
+                            <span>Swap</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="chart-section">
+                    <div class="chart-timeframes">
+                        <button class="timeframe-btn" data-period="1">24H</button>
+                        <button class="timeframe-btn active" data-period="7">7D</button>
+                        <button class="timeframe-btn" data-period="30">1M</button>
+                        <button class="timeframe-btn" data-period="90">3M</button>
+                        <button class="timeframe-btn" data-period="365">1Y</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                    <div class="chart-stats">
+                        <div class="chart-stat">
+                            <span class="stat-label">24h High</span>
+                            <span class="stat-value" id="stat24hHigh">€0.00</span>
+                        </div>
+                        <div class="chart-stat">
+                            <span class="stat-label">24h Low</span>
+                            <span class="stat-value" id="stat24hLow">€0.00</span>
+                        </div>
+                        <div class="chart-stat">
+                            <span class="stat-label">Mkt Cap</span>
+                            <span class="stat-value" id="statMarketCap">€0</span>
+                        </div>
+                        <div class="chart-stat">
+                            <span class="stat-label">Vol 24h</span>
+                            <span class="stat-value" id="statVolume">€0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="asset-transactions">
+                    <h3>Transactions</h3>
+                    <div class="asset-tx-list" id="assetTxList">
+                        <div class="empty-state"><span>No transactions yet</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exchange Page -->
+            <div class="page" id="page-exchange">
+                <div class="page-header">
+                    <h1 class="page-header-title">Exchange</h1>
+                    <div class="header-spacer"></div>
+                </div>
+                <div class="card">
+                    <div class="form-section">
+                        <label>You send</label>
+                        <div class="input-row">
+                            <select id="exchangeFrom"></select>
+                            <input type="text" id="exchangeFromAmount" placeholder="0.00" inputmode="decimal">
+                        </div>
+                        <div class="input-hint">Balance: <span id="exchangeFromBalance">0.00</span></div>
+                    </div>
+
+                    <button class="swap-btn" id="swapBtn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+                    </button>
+
+                    <div class="form-section">
+                        <label>You receive</label>
+                        <div class="input-row">
+                            <select id="exchangeTo"></select>
+                            <input type="text" id="exchangeToAmount" placeholder="0.00" readonly>
+                        </div>
+                        <div class="input-hint">Rate: <span id="exchangeRate">--</span></div>
+                    </div>
+
+                    <button class="btn-primary full-width" id="exchangeBtn">Exchange</button>
+                </div>
+            </div>
+
+            <!-- Buy Page -->
+            <div class="page" id="page-buy">
+                <div class="page-header">
+                    <h1 class="page-header-title">Buy Crypto</h1>
+                    <div class="header-spacer"></div>
+                </div>
+                <div class="card">
+                    <div class="form-section">
+                        <label>You pay</label>
+                        <div class="input-row">
+                            <select id="buyCurrency">
+                                <option value="eur">EUR</option>
+                                <option value="usd">USD</option>
+                            </select>
+                            <input type="text" id="buyAmount" placeholder="100" inputmode="decimal">
+                        </div>
+                    </div>
+                    <div class="form-section">
+                        <label>You receive</label>
+                        <div class="input-row">
+                            <select id="buyCrypto"></select>
+                            <input type="text" id="buyReceiveAmount" placeholder="0.00" readonly>
+                        </div>
+                    </div>
+                    <div class="payment-methods">
+                        <label>Payment</label>
+                        <div class="method-options">
+                            <label class="method-option active">
+                                <input type="radio" name="provider" value="card" checked>
+                                <span class="method-icon">💳</span>
+                                <span>Card</span>
+                            </label>
+                            <label class="method-option">
+                                <input type="radio" name="provider" value="bank">
+                                <span class="method-icon">🏦</span>
+                                <span>Bank</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn-primary full-width" id="buyBtn">Buy</button>
+                </div>
+            </div>
+
+            <!-- Sell Page -->
+            <div class="page" id="page-sell">
+                <div class="page-header">
+                    <h1 class="page-header-title">Sell Crypto</h1>
+                    <div class="header-spacer"></div>
+                </div>
+                <div class="card">
+                    <div class="form-section">
+                        <label>You sell</label>
+                        <div class="input-row">
+                            <select id="sellCrypto"></select>
+                            <input type="text" id="sellAmount" placeholder="0.00" inputmode="decimal">
+                        </div>
+                        <div class="input-hint">Balance: <span id="sellCryptoBalance">0.00</span></div>
+                    </div>
+                    <div class="form-section">
+                        <label>You receive</label>
+                        <div class="input-row">
+                            <select id="sellCurrency">
+                                <option value="eur">EUR</option>
+                                <option value="usd">USD</option>
+                            </select>
+                            <input type="text" id="sellReceiveAmount" placeholder="0.00" readonly>
+                        </div>
+                    </div>
+                    <div class="fee-row">
+                        <span>Fee: 2%</span>
+                        <span>Est: <span id="sellEstimate">€0.00</span></span>
+                    </div>
+                    <button class="btn-primary full-width" id="sellBtn">Sell</button>
+                </div>
+            </div>
+
+            <!-- History Page -->
+            <div class="page" id="page-history">
+                <div class="page-header">
+                    <h1 class="page-header-title">History</h1>
+                    <div class="header-spacer"></div>
+                </div>
+                <div class="history-filters">
+                    <select id="historyFilter">
+                        <option value="all">All</option>
+                        <option value="sent">Sent</option>
+                        <option value="received">Received</option>
+                        <option value="sold">Sold</option>
+                        <option value="exchange">Exchanges</option>
+                    </select>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                        <span>No transactions yet</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="page-settings">
+                <div class="page-header">
+                    <button class="back-btn" id="backFromSettings">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                    </button>
+                    <h1 class="page-header-title">Settings</h1>
+                    <div class="header-spacer"></div>
+                </div>
+                <div class="settings-list">
+                    <div class="settings-group">
+                        <div class="settings-group-title">Security</div>
+                        <div class="setting-item" id="backupBtn">
+                            <span>Backup Wallet</span>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                        </div>
+                        <div class="setting-item">
+                            <span>Change Password</span>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <div class="settings-group-title">Preferences</div>
+                        <div class="setting-item">
+                            <span>Currency</span>
+                            <select id="settingsCurrency">
+                                <option value="eur">EUR (€)</option>
+                                <option value="usd">USD ($)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <span>Language</span>
+                            <select>
+                                <option value="en">English</option>
+                                <option value="es">Español</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <div class="settings-group-title">Display</div>
+                        <div class="setting-item" id="fullscreenBtn">
+                            <span>Fullscreen Mode</span>
+                            <div class="fullscreen-toggle">
+                                <span class="fullscreen-status" id="fullscreenStatus">Off</span>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <div class="settings-group-title">About</div>
+                        <div class="setting-item">
+                            <span>Version</span>
+                            <span class="setting-value">2.75.2</span>
+                        </div>
+                    </div>
+                    <div class="settings-group danger">
+                        <div class="settings-group-title">Danger Zone</div>
+                        <div class="setting-item" id="resetWalletBtn">
+                            <span class="danger-text">Reset Wallet</span>
+                            <svg viewBox="0 0 24 24" fill="#ff4757"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Tab Bar -->
+        <nav class="tab-bar">
+            <a href="#" class="tab-item active" data-page="wallet">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                <span>Wallet</span>
+            </a>
+            <a href="#" class="tab-item" data-page="exchange">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>
+                <span>Swap</span>
+            </a>
+            <a href="#" class="tab-item" data-page="buy">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                <span>Buy</span>
+            </a>
+            <a href="#" class="tab-item" data-page="sell">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"/></svg>
+                <span>Sell</span>
+            </a>
+            <a href="#" class="tab-item" data-page="history">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                <span>History</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Send Modal -->
+    <div class="modal-overlay" id="sendModal">
+        <div class="modal-sheet">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <h3>Send</h3>
+                <button class="modal-close" id="closeSendModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Recipient Address</label>
+                    <input type="text" id="sendAddress" placeholder="Enter address">
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <div class="input-with-max">
+                        <input type="text" id="sendAmount" placeholder="0.00" inputmode="decimal">
+                        <button class="max-btn" id="sendMaxBtn">MAX</button>
+                    </div>
+                    <div class="input-hint">≈ €<span id="sendAmountFiat">0.00</span></div>
+                </div>
+                <div class="form-group">
+                    <label>Network Fee</label>
+                    <div class="fee-info">~0.000030</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelSendBtn">Cancel</button>
+                <button class="btn-primary" id="confirmSendBtn">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receive Modal -->
+    <div class="modal-overlay" id="receiveModal">
+        <div class="modal-sheet">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <h3>Receive</h3>
+                <button class="modal-close" id="closeReceiveModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="qr-container">
+                    <div class="qr-code" id="receiveQr"></div>
+                </div>
+                <div class="address-container">
+                    <label>Your Address</label>
+                    <div class="address-box">
+                        <span id="receiveAddress">4A8fK9pL2mNqR5sT7vWxY3zA6bC8dE0fG1hI2jK3lM4nO5pQ6rS7tU8vW9xY0zA1bC2dE3fG4hI5jK6lM7nO8pQ9rS0tU1vW2xY3zA4bC5dE6fG7x</span>
+                    </div>
+                    <button class="btn-primary full-width" id="copyAddressBtn">Copy Address</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seed Modal -->
+    <div class="modal-overlay" id="seedModal">
+        <div class="modal-sheet">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <h3>Recovery Phrase</h3>
+                <button class="modal-close" id="closeSeedModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="seed-warning">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                    <span>Never share your recovery phrase!</span>
+                </div>
+                <div class="seed-grid" id="seedGrid"></div>
+                <button class="btn-secondary full-width" id="copySeedBtn">Copy Phrase</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Balance Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-sheet modal-sheet-full">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <h3>Edit Balances</h3>
+                <button class="modal-close" id="closeEditModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="edit-balances-grid" id="editBalancesGrid"></div>
+                <div class="presets">
+                    <label>Quick Presets</label>
+                    <div class="preset-grid">
+                        <button class="preset-btn" data-eur="1000">€1K</button>
+                        <button class="preset-btn" data-eur="5000">€5K</button>
+                        <button class="preset-btn" data-eur="10000">€10K</button>
+                        <button class="preset-btn" data-eur="50000">€50K</button>
+                        <button class="preset-btn" data-eur="100000">€100K</button>
+                        <button class="preset-btn" data-eur="500000">€500K</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="resetBalancesBtn">Reset</button>
+                <button class="btn-primary" id="applyBalancesBtn">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
